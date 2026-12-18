@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>کلش‌پلاس | خرید و فروش اکانت کلش آف کلنز</title>
+<meta name="theme-color" content="#7c3aed">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--p:#7c3aed;--p2:#ede9fe;--bg:#f6f5fb;--sf:#fff;--tx:#1b1530;--mu:#6e6a82;--bd:#e6e2f2;--ok:#16a34a;--no:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120f1d;--sf:#1c1830;--tx:#f1eefb;--mu:#a29db8;--bd:#332d4d;--p2:#2c2150}}
+:root[data-theme="dark"]{--bg:#120f1d;--sf:#1c1830;--tx:#f1eefb;--mu:#a29db8;--bd:#332d4d;--p2:#2c2150}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:8px 14px}
+header button,header a{background:none;border:0;font-size:24px;color:var(--tx);text-decoration:none;cursor:pointer;position:relative}
+.lg{font-weight:800;font-size:22px!important;color:var(--p)!important}
+#cn{position:absolute;top:-6px;left:-8px;background:var(--p);color:#fff;font:600 11px Vazirmatn;border-radius:10px;padding:0 6px;font-style:normal}
+main{max-width:980px;margin:auto;padding:14px}
+h2{margin:6px 0 12px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--p);color:#fff}
+.btn.s{background:var(--p2);color:var(--p)}.btn.g{background:var(--ok)}.btn.r{background:var(--no)}.btn:disabled{opacity:.5}.btn.w{width:100%}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.f{display:grid;gap:10px}.f label{font-size:13px;color:var(--mu);display:grid;gap:3px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chips button{white-space:nowrap;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:20px;padding:5px 14px;font:inherit;cursor:pointer}.chips .on{background:var(--p);color:#fff;border-color:var(--p)}
+.bar{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.im{aspect-ratio:4/3;border-radius:12px;background:var(--p2) center/cover;position:relative;display:flex;align-items:center;justify-content:center;font-size:30px}
+.nt{position:absolute;bottom:6px;left:6px;width:34%;aspect-ratio:4/3;border-radius:8px;border:2px solid #fff;background:#1e2a4a center/cover}
+.c h3{margin:4px 0 0;font-size:14px;line-height:1.5}
+.pr{display:flex;justify-content:space-between;align-items:center}.pr b{font-size:17px}.pr small{display:block;color:var(--mu);font-size:12px;margin-top:-6px}
+.cb{background:var(--p2);color:var(--p);border:0;border-radius:12px;width:42px;height:42px;font-size:20px;cursor:pointer}
+.av{font-size:13px;font-weight:600;color:var(--ok)}.av.sold{color:var(--no)}
+.em{font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:20px;padding:3px 10px}
+.empty{text-align:center;color:var(--mu);padding:40px 0;grid-column:1/-1}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--bd);padding:10px 0;flex-wrap:wrap}.row .im{width:70px;aspect-ratio:1;font-size:18px}.row div.t{flex:1;min-width:140px}
+.ra{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ra .btn,.ra input,.ra select{padding:5px 10px;font-size:13px;width:auto}
+.st{font-size:12px;border-radius:8px;padding:1px 8px;background:var(--ok);color:#fff}.st.sold{background:var(--no)}.st.pending{background:#a16207}.st.reserved{background:#a16207}
+nav.nv{position:fixed;bottom:0;inset-inline:0;z-index:25;background:var(--sf);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));text-align:center}
+.nv a{color:var(--mu);text-decoration:none;font-size:12px;display:grid;justify-items:center}.nv a span{font-size:22px}.nv a.on{color:var(--p);font-weight:800}
+.nv a.fab span{background:var(--p);color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin-top:-26px;box-shadow:0 6px 16px rgba(124,58,237,.45)}
+#sup{position:fixed;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:24;width:56px;height:56px;border-radius:50%;background:var(--sf);border:1px solid var(--bd);font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+#dr{position:fixed;inset:0;z-index:60;display:none}#dr.on{display:flex}#dr .bk{flex:1;background:rgba(0,0,0,.55);order:2}
+#dr aside{width:min(82vw,330px);background:var(--bg);padding:16px;overflow:auto;order:1}
+#dr aside a{display:block;padding:14px 4px;border-bottom:1px solid var(--bd);color:var(--tx);text-decoration:none;font-weight:600}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px;z-index:70}.mask.on{display:flex}
+.modal{background:var(--sf);border-radius:18px;max-width:560px;width:100%;padding:18px;position:relative}.x{position:absolute;left:12px;top:8px;background:none;border:0;font-size:26px;color:var(--tx);cursor:pointer}
+.big{height:min(60vw,320px);border-radius:12px;background:var(--p2) center/contain no-repeat;margin:10px 0}.big.n{background-color:#1e2a4a}
+.tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.tabs .btn{padding:6px 14px}
+details{border-bottom:1px solid var(--bd);padding:8px 0}
+.note{font-size:13px;color:var(--mu);background:var(--bg);border-radius:10px;padding:8px 12px}
+#toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#1b1530;color:#fff;padding:10px 20px;border-radius:12px;display:none;z-index:99}
+.hero{background:linear-gradient(135deg,#3b1a8a,#7c3aed 60%,#a855f7);color:#fff;border-radius:20px;padding:18px;margin-bottom:10px}
+.hero h1{margin:0 0 4px;font-size:21px;line-height:1.5}.hero p{margin:0 0 12px;opacity:.92;font-size:13px}
+.st3{display:flex;gap:8px}.st3 div{flex:1;background:rgba(255,255,255,.15);border-radius:12px;padding:6px;text-align:center;font-size:12px}.st3 b{display:block;font-size:18px;color:#fcd34d}
+.tr{display:flex;gap:8px;overflow-x:auto;margin-bottom:8px}.tr span{white-space:nowrap;font-size:12px;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:3px 10px}
+.hb{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.5);border:0;color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px}.hb.on{color:#fb7185}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.sg div{background:var(--p2);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mu)}.sg b{display:block;font-size:15px;color:var(--tx)}
+.tl{display:flex;gap:4px;width:100%}.tl i{flex:1;height:5px;border-radius:3px;background:var(--bd)}.tl i.on{background:var(--ok)}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:10px 14px 20px}footer a{color:var(--p)}
+.rq{color:#dc2626;font-style:normal;font-size:12px}.f label small,.dz small{color:var(--mu);font-size:12px;display:block}
+.gate{background:#1a1a1c;color:#fff;border-radius:18px;padding:36px 18px;text-align:center}.gate p{color:#b5b1c4}.gate .btn{display:inline-block;text-decoration:none}
+.acc summary{font-weight:700;cursor:pointer;padding:10px 4px}.acc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:2px 12px;margin-bottom:8px}
+.dz{display:grid;gap:4px}.drop{border:2px dashed var(--bd);border-radius:14px;min-height:150px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;cursor:pointer;background:var(--bg) center/cover no-repeat;color:var(--mu);font-size:13px;text-align:center}.drop.has{color:#fff;text-shadow:0 1px 4px #000}
+.f label.opt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tx)}.opt input{width:auto}
+.warn{background:#fff4d6;border:1px solid #e6c65c;color:#4a3a05;border-radius:16px;padding:14px}.warn p{margin:6px 0}.warn .opt{background:#fff;border:2px solid #d7b13b;border-radius:12px;padding:10px;font-weight:700}
+.th{display:flex;gap:6px;overflow-x:auto}.th span{flex:none;width:58px;height:44px;border-radius:8px;background:var(--p2) center/cover;cursor:pointer}
+#offb{display:none;background:#b91c1c;color:#fff;text-align:center;font-size:13px;padding:4px;position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:19}.off #offb{display:block}.st.rejected{background:#7f1d1d}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><button id="mb" aria-label="منو">☰</button><a class="lg" href="#shop">⚡ کلش‌پلاس <span id="ol" style="font-size:11px;font-weight:600;color:var(--mu)"></span></a><a href="#cart" aria-label="سبد خرید">🛍<i id="cn">0</i></a></header>
+<div id="offb">⚠️ آفلاین هستید؛ ثبت آگهی و پرداخت تا برقراری اینترنت در دسترس نیست</div><main id="app"></main><footer><a href="#help">قوانین و راهنما</a> · <a href="#help">تیکت</a> · <a target="_blank" rel="noopener" href="https://rubika.ir/your_support_id">پشتیبانی روبیکا</a><br>© کلش‌پلاس — این سایت وابسته به Supercell نیست.</footer>
+<button id="sup" aria-label="پشتیبانی">🎧</button>
+<nav class="nv"><a href="#shop" data-r="shop"><span>🏠</span>خانه</a><a href="#shop" data-r="shop2"><span>🏪</span>فروشگاه</a><a href="#sell" data-r="sell" class="fab"><span>+</span>ثبت آگهی</a><a href="#cart" data-r="cart"><span>🛒</span>سبد خرید</a><a href="#profile" data-r="profile"><span>👤</span>پروفایل من</a></nav>
+<div id="dr"><div class="bk"></div><aside><input id="dq" placeholder="🔍 نام بازی یا لول مد نظر را جستجو کنید"><div id="dm"></div></aside></div>
+<div class="mask" id="md"><div class="modal"><button class="x">×</button><div id="mb2"></div></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("fa-IR");
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ask=m=>new Promise(r=>{const w=document.createElement("div");w.className="mask on";w.style.zIndex=90;w.innerHTML='<div class="modal" style="margin-top:20vh"><p></p><div class="two"><button class="btn" data-y>تأیید</button><button class="btn s" data-n>انصراف</button></div></div>';w.querySelector("p").textContent=m;const c=v=>{w.remove();r(v)};w.querySelector("[data-y]").onclick=()=>c(1);w.querySelector("[data-n]").onclick=()=>c(0);document.body.appendChild(w)});
+const dataBlob=d=>{const b=atob(d.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:"image/jpeg"})};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600)};
+const G=["کلش آف کلنز"],LG=["برنز","نقره","طلا","کریستال","استاد","قهرمان","تایتان","افسانه‌ای"];let CP=ld("CPX",{});
+if(ld("tm",""))document.documentElement.dataset.theme=ld("tm","");
+const EM={change:"ایمیل قابل تغییر",own:"ایمیل خودتان یا تحویل کامل"};
+const OS={"awaiting-payment":"در انتظار پرداخت",paid:"پرداخت شد",delivered:"تحویل داده شد",done:"تکمیل و واریز به فروشنده",refunded:"بازگشت وجه"};
+const OWNER_HASH="disabled",SUP="https://rubika.ir/I_am_awesome"; // ← آیدی روبیکای پشتیبانی. API را برابر آدرس بک‌اند بگذارید تا پیامک و درگاه فعال شود
+const API="";const nd=s=>s.replace(/[۰-۹٠-٩]/g,d=>"۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(d)%10);
+const api=async(p,b)=>{const r=await fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(b||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"خطا در ارتباط با سرور");return j};
+let S=Object.assign({fee:5,sup:"",banner:"",maint:0,ban:[]},ld("S",{})),LOG=ld("LOG",[]),ot="dash",ofl="pending";
+const STL={live:"فعال",sold:"فروخته",pending:"در انتظار",reserved:"رزرو",rejected:"رد شده"},log=m=>{LOG.unshift({t:Date.now(),m});LOG=LOG.slice(0,100);sv("LOG",LOG)};
+function saveS(){sv("S",S);sv("CPX",CP);if(db){const{ban,...pub}=S;sb.from("settings").upsert({id:"main",data:pub}).then(r=>{if(r.error)toast("ذخیره تنظیمات ناموفق: "+r.error.message)});if(owner)syncCoupons()}}
+async function syncCoupons(){const rows=Object.entries(CP).map(([code,percent])=>({code,percent}));try{const{data}=await sb.from("coupons").select("code");const keep=new Set(rows.map(r=>r.code)),del=(data||[]).map(r=>r.code).filter(c=>!keep.has(c));if(del.length)await sb.from("coupons").delete().in("code",del);if(rows.length)await sb.from("coupons").upsert(rows)}catch(e){}}
+function setBan(m,b){sb.from("profiles").update({banned:b}).eq("mobile",m).then(r=>{if(r.error)toast("خطا در مسدودسازی: "+r.error.message)})}
+let L=ld("L",[]),O=ld("O",[]),T=ld("T",[]),db=null,assets=null,owner=false,me=ld("me",""),cart=ld("cart",[]),route="shop",th="",fav=ld("fav",[]),cp=ld("cp",""),Q="",at="ls",arm="";
+
+// ---------- داده ----------
+// ---------- Supabase ----------
+const SUPABASE_URL="https://uzpeqvhefdrmkvwjhsg.supabase.co",SUPABASE_KEY="sb_publishable_0EYPmXpM4jAUTqdxx3VefA_y-HvUBmF";
+const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let UID=null,ADM={},REG=[],warned=0,kt2;
+const rowOut=r=>{const d={...r.data,owner:r.owner};if(r.owner&&r.owner===UID&&me)d.mobile=me;else if(ADM[r.owner])d.mobile=ADM[r.owner];return d};
+const fail=e=>{srv=0;try{ol()}catch(x){}if(!warned++)toast("خطا در اتصال به دیتابیس: "+((e&&e.message)||""))};
+async function pullTable(n){const{data,error}=await sb.from(n).select("*").limit(2000);if(error)throw error;srv=1;try{ol()}catch(e){}
+ if(n==="settings")return{docs:data.map(r=>({id:r.id,data:()=>({S:r.data})}))};
+ return{docs:data.map(r=>({id:r.id,data:()=>rowOut(r)}))}}
+const dbx={collection(n){return{onSnapshot(cb,er){const f=()=>pullTable(n).then(cb).catch(e=>{fail(e);er&&er(e)});REG.push(f);f();return()=>{}}}},
+ doc(p){const[n,id]=p.split("/");return{
+  async set(d){const{mobile,owner,...x}=d;const{error}=await sb.from(n).upsert({id,data:x});if(error)throw error},
+  async update(u){const{data:r,error:e}=await sb.from(n).select("data").eq("id",id).single();if(e)throw e;const{error}=await sb.from(n).update({data:{...r.data,...u}}).eq("id",id);if(error)throw error},
+  async delete(){const{error}=await sb.from(n).delete().eq("id",id);if(error)throw error}}}};
+const kickT=()=>{clearTimeout(kt2);kt2=setTimeout(()=>REG.forEach(f=>f()),400)};
+async function onSession(){const{data:{session}}=await sb.auth.getSession();if(!session){UID=null;owner=false;return false}UID=session.user.id;
+ const{data:p}=await sb.from("profiles").select("mobile,banned").eq("uid",UID).maybeSingle();
+ if(p){me=p.mobile;sv("me",me);if(p.banned&&!S.ban.includes(me))S.ban.push(me)}
+ const{data:a}=await sb.rpc("is_admin");owner=!!a;
+ if(owner){const{data:ps}=await sb.from("profiles").select("uid,mobile,banned");ADM={};S.ban=[];(ps||[]).forEach(x=>{ADM[x.uid]=x.mobile;if(x.banned)S.ban.push(x.mobile)});
+  const{data:cs}=await sb.from("coupons").select("code,percent");if(cs){CP={};cs.forEach(c=>CP[c.code]=c.percent)}}
+ if(cp&&!CP[cp]){const{data:d}=await sb.rpc("coupon_pct",{p_code:cp});if(d)CP[cp]=d}
+ return true}
+(async()=>{
+ if(!sb){toast("کتابخانه Supabase بارگذاری نشد؛ اینترنت را بررسی کنید");return}
+ db=dbx;
+ try{if(!await onSession()&&me){me="";sv("me","")}}catch(e){fail(e)}
+ const m=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+ db.collection("listings").onSnapshot(s=>{L=m(s);refresh()},()=>{});
+ db.collection("orders").onSnapshot(s=>{O=m(s).sort((a,b)=>b.ts-a.ts);refresh()},()=>{});
+ db.collection("settings").onSnapshot(s=>{const d=s.docs.find(d=>d.id==="main");if(d){S=Object.assign(S,d.data().S);if(["shop","shop2"].includes(route)&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))draw()}},()=>{});
+ db.collection("tickets").onSnapshot(s=>{T=m(s).sort((a,b)=>b.ts-a.ts);refresh()},()=>{});
+ try{sb.channel("cp-live").on("postgres_changes",{event:"*",schema:"public"},kickT).subscribe()}catch(e){}
+ setInterval(()=>REG.forEach(f=>f()),6e4);
+})();
+function refresh(){badge();if(route==="shop"||route==="shop2")return grid();if(["cart","profile","admin"].includes(route)&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))draw()}
+const pers=()=>{if(!db){sv("L",L);sv("O",O);sv("T",T)}},disc=()=>CP[cp]||0;
+const shrink=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1000/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.75))};i.onerror=()=>r(u);i.src=u});
+async function save(x,p){Object.assign(x,p);if(db){const{id,...d}=x;await db.doc("listings/"+x.id).set(d)}else pers()}
+const badge=()=>$("#cn").textContent=fmt(cart.filter(i=>L.some(x=>x.id===i&&x.status==="live")).length);
+async function up(f){if(!f)return"";if(!UID)throw new Error("ابتدا وارد شوید");const d=await shrink(f),b=d.startsWith("data:")?dataBlob(d):f,path=UID+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";const{error}=await sb.storage.from("ads").upload(path,b,{contentType:"image/jpeg",upsert:false});if(error)throw new Error("آپلود تصویر ناموفق بود: "+error.message);return sb.storage.from("ads").getPublicUrl(path).data.publicUrl}
+const tt=x=>"اکانت تالار شهر "+(+x.th||"")+" — "+esc(x.title);
+
+// ---------- ناوبری ----------
+addEventListener("hashchange",()=>{draw();scrollTo(0,0);if(API)pull()});
+function go(r){location.hash=r}
+function draw(){route=location.hash.slice(1)||"shop";$("#dr").classList.remove("on");
+ document.querySelectorAll(".nv a").forEach(a=>a.classList.toggle("on",a.dataset.r===route));badge();if(route.startsWith("ad-")){V.shop();return detail(route.slice(3))};(V[route]||V.shop)()}
+function menu(){$("#dm").innerHTML=[["shop","🛒 خرید اکانت"],["sell","➕ ثبت آگهی رایگان"],["est","💰 تخمین قیمت"],["profile","📋 آگهی‌های من"],["help","📚 مطالب و آموزش‌ها"],["help","❓ سوالی دارید؟"],["help","🎫 تیکت پشتیبانی"],["help","☎️ تماس با ما"],["profile",me?"👤 حساب من":"🔑 ورود / عضویت"],["admin","🛠 پنل مالک"]].map(([r,t])=>`<a href="#${r}">${t}</a>`).join("")+'<a href="#" id="tg">🌓 تم روشن / تاریک</a>'}
+$("#mb").onclick=()=>{menu();$("#dr").classList.add("on")};
+$("#dr .bk").onclick=()=>$("#dr").classList.remove("on");
+$("#dm").onclick=e=>{if(e.target.id==="tg"){e.preventDefault();const d=document.documentElement,dk=getComputedStyle(d).getPropertyValue("--bg").trim()==="#120f1d";d.dataset.theme=dk?"light":"dark";sv("tm",d.dataset.theme)}$("#dr").classList.remove("on")};
+$("#dq").onkeydown=e=>{if(e.key==="Enter"){Q=e.target.value;$("#dr").classList.remove("on");location.hash==="#shop"?draw():go("shop")}};
+$("#sup").onclick=()=>go("help");
+document.querySelector(".x").onclick=()=>$("#md").classList.remove("on");
+$("#md").onclick=e=>{if(e.target.id==="md")e.target.classList.remove("on")};addEventListener("keydown",e=>{if(e.key==="Escape"){$("#md").classList.remove("on");$("#dr").classList.remove("on")}});
+
+// ---------- صفحه‌ها ----------
+const V={
+shop(){
+ const n=L.filter(x=>x.status==="live").length,sd=L.filter(x=>x.status==="sold").length;
+ $("#app").innerHTML=`${S.banner?`<div class="note" style="margin-bottom:8px">📢 ${esc(S.banner)}</div>`:""}<div class="hero"><h1>⚔️ بازار اکانت کلش آف کلنز</h1><p>اکانت مناسب خودت رو پیدا کن یا اکانتت رو رایگان آگهی کن. پول تا تأیید تحویل نزد سایت می‌ماند.</p><div class="st3"><div><b>${fmt(n)}</b>اکانت موجود</div><div><b>${fmt(sd)}</b>فروخته‌شده</div><div><b>${fmt(S.fee)}٪</b>کارمزد فروشنده</div></div></div><div class="tr"><span>🔒 پرداخت امانی</span><span>⚡ ثبت آگهی رایگان</span><span>🎧 پشتیبانی روبیکا</span><span>🏷 کد تخفیف در سبد خرید</span></div><div class="chips" id="ch"></div><div class="bar"><input id="q" placeholder="جستجو در اکانت‌ها (مثلاً تالار شهر ۱۵)" value="${esc(Q)}"><select id="so"><option value="new">جدیدترین</option><option value="lo">ارزان‌ترین</option><option value="hi">گران‌ترین</option><option value="th">بالاترین تالار شهر</option></select></div><input id="mx" type="number" inputmode="numeric" placeholder="حداکثر قیمت (تومان)" style="margin-bottom:12px"><div class="grid" id="gr"></div>`;
+ $("#ch").innerHTML=[["","همه"],["fav","❤ ذخیره‌ها"],...[17,16,15,14,13,12,11,10,9].map(t=>[t,"تالار "+fmt(t)]),["lo","تالار ۸ و کمتر"]].map(([t,n])=>`<button class="${String(th)===String(t)?"on":""}" data-t="${t}">${n}</button>`).join("");
+ $("#ch").onclick=e=>{const b=e.target.closest("button");if(b){th=b.dataset.t;draw()}};
+ $("#q").oninput=e=>{Q=e.target.value;grid()};$("#so").onchange=grid;$("#mx").oninput=grid;grid()},
+sell(){
+ if(!me){$("#app").innerHTML=`<h2>ثبت آگهی فروش اکانت کلش آف کلنز</h2><div class="gate"><div style="font-size:70px">👤</div><h3>برای ثبت آگهی، ابتدا وارد شوید</h3><p>برای دسترسی به این بخش و استفاده از تمام امکانات، لطفاً وارد حساب کاربری خود شوید یا یک حساب جدید بسازید.</p><a class="btn" href="#profile">ورود / ثبت‌نام</a></div>`;return}
+ const RQ=' <i class="rq">(ضروری)</i>',
+ sel=(id,l,o)=>`<label>${l}${RQ}<select id="${id}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label>`,
+ inp=(id,l,a="",h="")=>`<label>${l}${RQ}<input id="${id}" ${a}>${h.split("|").filter(Boolean).map(t=>`<small>${t}</small>`).join("")}</label>`,
+ dz=(id,l,h="")=>`<div class="dz"><b>${l}${RQ}</b><label class="drop"><span>☁️</span><span>فایل را اینجا رها کنید یا</span><span class="btn">انتخاب فایل</span><input type="file" accept="image/*" id="${id}" hidden></label><small>انواع فایل‌های مجاز: jpg, png, jpeg — حداکثر اندازه: ۱۵ MB — حداکثر فایل‌ها: ۱</small>${h?`<small>${h}</small>`:""}</div>`,
+ n=(a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,a+i]);
+ $("#app").innerHTML=`<h2>ثبت آگهی فروش اکانت کلش آف کلنز</h2><div class="box"><h3 style="color:var(--p);margin:0">لطفاً قبل از ثبت آگهی مطالعه شود</h3><p>تحویل اکانت پس از فروش <b style="color:#dc2626">فقط از داخل سایت</b> و از مسیر «پروفایل من ← آگهی‌های من» انجام می‌شود.</p>
+ <details class="acc"><summary>نکته مهم در ارسال آگهی</summary><p>عکس‌ها باید واضح و مربوط به همین اکانت باشند. قیمت، شماره تماس و آیدی را در توضیحات ننویسید؛ آگهی رد می‌شود. آگهی پس از بررسی مدیر منتشر می‌شود.</p></details>
+ <details class="acc"><summary>حق کمیسیون و هزینه‌ها</summary><p>ثبت آگهی عادی رایگان است. کارمزد ${fmt(S.fee)}٪ از مبلغ فروش هنگام تسویه کسر می‌شود. پلن‌های تبلیغاتی هزینه جداگانه دارند.</p></details></div>
+ <div class="box f">
+ ${inp("fT","اسم اکانت","","لطفاً فقط از حروف فارسی یا انگلیسی و اعداد استفاده کنید.")}
+ <div class="two">${sel("fH","تالار شهر",n(1,17))}${sel("fB","ساز شب",n(1,10))}</div>
+ <div class="two">${inp("fLv","لول",'type="number" min="1" inputmode="numeric"')}${inp("fG","تعداد جم (الماس)",'type="number" min="0" inputmode="numeric"')}</div>
+ <div class="two">${sel("fL","لیگ",LG.map((g,i)=>[i,g]))}${inp("fK","تعداد اسکین هیروها",'type="number" min="0" value="0"',"لطفاً یک عدد بزرگ‌تر یا برابر ۰ وارد کنید.")}</div>
+ <label>هیروهایی که اسکین اضافه دارند${RQ}</label>${["بربر کینگ","آرچر کوئین","گرند واردن","رویال چمپیون","مینیون پرنس","دراگون دوک"].map(h=>`<label class="opt"><input type="checkbox" class="hsk" value="${h}">${h}</label>`).join("")}
+ <label>سطح هیروها (اختیاری)<input id="fR" placeholder="شاه ۸۰ ، ملکه ۷۵ ، نگهبان ۵۰ ، قهرمان ۳۰"></label>
+ <div class="two">${sel("fM","اسکین مپ خریداری کرده‌اید؟",[["خیر","خیر"],["بله","بله"]])}${sel("fN","تغییر نام",[["با ۳۰۰۰ جم","با ۳۰۰۰ جم"],["رایگان","رایگان"]])}</div>
+ <div class="two">${sel("fSid","سوپرسل آیدی",[["متصل شده","متصل شده"],["متصل نشده","متصل نشده"]])}${sel("fE","وضعیت ایمیل",[["change","ایمیل قابل تغییر"],["own","تحویل کامل"]])}</div>
+ ${inp("fP","قیمت (تومان)",'type="number" inputmode="numeric"',"لطفاً یک عدد مابین ۸۰۰۰۰ تا ۲۰۰۰۰۰۰۰۰ وارد کنید.|لطفاً به تومان وارد کنید.")}<div class="note" id="net">کارمزد ۵٪ از مبلغ فروش کسر می‌شود.</div>
+ <label>توضیحات<textarea id="fX" rows="5"></textarea><small>وارد کردن قیمت، شماره تماس یا آیدی در این فیلد باعث رد شدن آگهی می‌شود.</small></label>
+ ${dz("fI0","عکس پروفایل بازی")}${dz("fI1","عکس مپ بازی","وقتی روی لول در مپ کلیک کنید صفحه‌ای باز می‌شود که علاوه بر مشخصات، لول تمام کاراکترهای بازی‌تان هم در آن است.")}
+ ${dz("fI2","عکس پروفایل دهکده دوم (بیلدرهال، دهکده شب)")}${dz("fI3","عکس مپ دهکده دوم (دهکده شب، بیلدرهال)")}
+ ${dz("fI4","عکس اول از تجهیزات هیروها (hero equipment)","روی یکی از هیروها کلیک کرده و روی اولین گزینه از سمت راست کلیک کنید.")}${dz("fI5","عکس دوم از تجهیزات هیروها (hero equipment)")}
+ <b>تعرفه آگهی${RQ}</b>
+ <label class="opt"><input type="radio" name="pl" value="0" checked>آگهی عادی (انتشار در سایت) — رایگان</label>
+ <label class="opt"><input type="radio" name="pl" value="15000">آگهی عادی + انتشار در استوری پیج اینستاگرام (احتمال فروش +۳۰ درصد) — ۱۵٬۰۰۰ تومان</label>
+ <label class="opt"><input type="radio" name="pl" value="50000">پلن بالا + استوری کانال روبیکا (احتمال فروش +۸۰ درصد) — ۵۰٬۰۰۰ تومان</label>
+ <label>کوپن<input id="fCp" dir="ltr" value="${esc(cp)}"></label><div class="pr"><span>جمع</span><b id="fTot">۰ تومان</b></div>
+ <label class="opt"><input type="checkbox" id="fR1">من قوانین و مقررات سایت را خوانده و می‌پذیرم.${RQ}</label>
+ <div class="note">هرگونه فعالیت در سایت به منزله مطالعه دقیق و پذیرفتن تمام قوانین و مقررات از سوی کاربر است!</div>
+ <div class="warn"><b>پیش از ثبت: مراقب کلاهبرداری باشید</b><p>وقتی اکانتتان فروخته شد، همه مراحل تحویل فقط از داخل سایت انجام می‌شود: «پروفایل من ← آگهی‌های من».</p><p>اگر لازم باشد با ادمین صحبت کنید، خود سایت با دکمه «پشتیبانی» شما را به روبیکای پشتیبانی می‌فرستد. ادمین هیچ‌وقت اول به شما پیام نمی‌دهد.</p><p>هر کس بیرون از سایت (روبیکا، اینستاگرام و …) خودش را خریدار یا ادمین معرفی کند و اطلاعات، رمز یا کد اکانت بخواهد، کلاهبردار است؛ چیزی به او ندهید.</p><label class="opt"><input type="checkbox" id="fR2">خواندم: تحویل فقط از داخل سایت است و ادمین هرگز اول به من پیام نمی‌دهد.</label></div>
+ <button class="btn w" id="fS">ارسال</button></div>`;
+ document.querySelectorAll(".drop input").forEach(i=>i.onchange=()=>{const f=i.files[0],d=i.parentNode;if(f&&f.size>15e6){i.value="";return toast("حجم فایل بیش از ۱۵ مگابایت است")}if(f){d.style.backgroundImage=`url('${URL.createObjectURL(f)}')`;d.classList.add("has");d.children[1].textContent="✓ "+f.name}});
+ $("#fH").value=15;$("#fB").value=10;
+ const tot=()=>{const f=+document.querySelector("[name=pl]:checked").value,d=CP[$("#fCp").value.trim().toUpperCase()]||0;$("#fTot").textContent=fmt(Math.round(f*(1-d/100)))+" تومان"};
+ document.querySelectorAll("[name=pl]").forEach(r=>r.onchange=tot);$("#fCp").oninput=tot;tot();
+ $("#fP").oninput=e=>{const v=+e.target.value;$("#net").textContent=v?`دریافتی شما بعد از کسر کارمزد: ${fmt(Math.round(v*(1-S.fee/100)))} تومان`:"کارمزد "+fmt(S.fee)+"٪ از مبلغ فروش کسر می‌شود."};
+ $("#fS").onclick=submitAd},
+cart(){
+ const a=cart.map(i=>L.find(x=>x.id===i&&x.status==="live")).filter(Boolean),sum=a.reduce((s,x)=>s+x.price,0);
+ $("#app").innerHTML=`<h2>سبد خرید</h2>`+(a.length?`<div class="box">${a.map(x=>`<div class="row"><div class="im" style="${x.dayImg?`background-image:url('${esc(x.dayImg)}')`:""}">${x.dayImg?"":"🎮"}</div><div class="t"><b>${tt(x)}</b><div class="em" style="display:inline-block">${EM[x.email]||""}</div></div><b>${fmt(x.price)}</b><button class="btn r" data-rm="${esc(x.id)}">حذف</button></div>`).join("")}<div class="two"><input id="cpI" placeholder="کد تخفیف" value="${esc(cp)}" dir="ltr"><button class="btn s" id="cpB">اعمال کد</button></div>${disc()?`<p class="pr"><span>تخفیف ${fmt(disc())}٪</span><b>−${fmt(Math.round(sum*disc()/100))}</b></p>`:""}<p class="pr"><span>مجموع</span><b>${fmt(Math.round(sum*(1-disc()/100)))} تومان</b></p><div class="note">با زدن «پرداخت» سفارش ثبت می‌شود و به روبیکا (@I_am_awesome) منتقل می‌شوید؛ کد سفارش و شماره موبایلتان را همان‌جا بفرستید و پرداخت را انجام دهید.</div><br><button class="btn w" id="pay">پرداخت (انتقال به روبیکا)</button></div>`:`<div class="box" style="text-align:center;padding:50px 10px"><div style="font-size:50px">🛒</div><p>سبد خرید شما در حال حاضر خالی است.</p><a class="btn" style="text-decoration:none;display:inline-block" href="#shop">بازگشت به فروشگاه</a></div>`);
+ if(a.length){$("#pay").onclick=()=>pay(a);$("#cpB").onclick=async()=>{const v=$("#cpI").value.trim().toUpperCase();if(v&&!CP[v]){try{const{data,error}=await sb.rpc("coupon_pct",{p_code:v});if(error||!data)throw 0;CP[v]=data}catch(e){return toast("کد تخفیف معتبر نیست")}}cp=v;sv("cp",v);draw()}}},
+profile(){
+ if(!me){$("#app").innerHTML=`<div class="box f"><h2 style="text-align:center">ورود / ثبت‌نام</h2><label>شماره موبایل<input id="mob" inputmode="numeric" dir="ltr" placeholder="09xxxxxxxxx" autocomplete="username"></label><label>رمز عبور<input id="pw" type="password" dir="ltr" autocomplete="current-password"></label><div class="two"><button class="btn" id="lg">ورود</button><button class="btn s" id="rg">ثبت‌نام</button></div><div class="note">ثبت‌نام: رمز حداقل ۸ کاراکتر و ترکیب حروف انگلیسی و عدد باشد. پیامک تأیید ندارد؛ رمزتان را گم نکنید.</div></div>`;
+  const authMsg=e=>{const m=String(e&&e.message||e);if(/Invalid login/i.test(m))return"شماره یا رمز عبور اشتباه است";if(/already registered/i.test(m))return"این شماره قبلاً ثبت‌نام شده؛ وارد شوید";if(/not confirmed/i.test(m))return"گزینه Confirm email در Supabase هنوز خاموش نشده است";if(/Database error/i.test(m))return"ثبت‌نام ناموفق بود";if(/rate limit/i.test(m))return"تعداد تلاش زیاد است؛ کمی بعد دوباره امتحان کنید";return m};
+  const auth=k=>async()=>{const v=nd($("#mob").value.trim()),w=$("#pw").value;if(!/^09\d{9}$/.test(v))return toast("شماره موبایل معتبر نیست");if(!w)return toast("رمز عبور را وارد کنید");if(!sb)return toast("اتصال به سرور برقرار نیست");if(k==="register"&&(w.length<8||!/[a-zA-Z]/.test(w)||!/\d/.test(w)))return toast("رمز باید حداقل ۸ کاراکتر و ترکیب حروف انگلیسی و عدد باشد");
+   $("#lg").disabled=$("#rg").disabled=true;
+   try{const c={email:v+"@example.com",password:w},r=k==="register"?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);if(r.error)throw r.error;if(!r.data.session)throw new Error("Email not confirmed");await onSession();REG.forEach(f=>f());afterLogin(v)}catch(e){toast(authMsg(e));if($("#lg"))$("#lg").disabled=$("#rg").disabled=false}};
+  $("#lg").onclick=auth("login");$("#rg").onclick=auth("register");return}
+ const my=L.filter(x=>x.mobile===me),mo=O.filter(o=>o.mobile===me);
+ $("#app").innerHTML=`<div class="box"><b dir="ltr">👤 ${esc(me)}</b> <button class="btn s" id="lo" style="float:left">خروج</button></div><h2>آگهی‌های من</h2><div class="box">${my.map(x=>`<div class="row"><div class="im" style="${x.dayImg?`background-image:url('${esc(x.dayImg)}')`:""}"></div><div class="t"><b>${tt(x)}</b><br>${fmt(x.price)} تومان${x.reason?`<br><small>دلیل رد: ${esc(x.reason)}</small>`:""}</div><span class="st ${esc(x.status)}">${{live:"فعال",sold:"فروخته شد",pending:"در انتظار تأیید",reserved:"رزرو شده",rejected:"رد شده"}[x.status]||esc(x.status)}</span>${["live","pending","rejected"].includes(x.status)?`<button class="btn r" data-ml="${esc(x.id)}">حذف</button>`:""}</div>`).join("")||"آگهی‌ای ثبت نکرده‌اید."}</div><h2>خریدهای من</h2><div class="box">${mo.map(o=>`<div class="row"><div class="t"><b>${esc(o.title)}</b><br>${fmt(o.price)} تومان — کد: ${esc(o.id.slice(-5).toUpperCase())}</div><span class="st pending">${OS[o.state]||""}</span>${o.state==="delivered"?`<button class="btn g" data-cf="${esc(o.id)}">✅ تأیید دریافت اکانت</button>`:""}<div class="tl">${["awaiting-payment","paid","delivered","done"].map((k,i)=>`<i class="${i<=["awaiting-payment","paid","delivered","done"].indexOf(o.state)?"on":""}"></i>`).join("")}</div></div>`).join("")||"خریدی ندارید."}</div><h2>تیکت‌های من</h2><div class="box">${T.filter(t=>t.mobile===me).map(t=>`<div class="row"><div class="t"><b>${esc(t.subject)}</b><br>${esc(t.msg)}${t.reply?`<span class="note" style="display:block;margin-top:4px">💬 ${esc(t.reply)}</span>`:""}</div><span class="st ${t.closed?"":"pending"}">${t.closed?"پاسخ داده شد":"در انتظار"}</span></div>`).join("")||"تیکتی ندارید."}</div>`;
+ $("#lo").onclick=()=>{me="";sv("me","");try{sb.auth.signOut()}catch(e){}UID=null;owner=false;ADM={};O=[];T=[];REG.forEach(f=>f());if(API){fetch(API+"/api/logout",{method:"POST",credentials:"include"}).catch(()=>{});if(ES)ES.close();ES=null;O=[];T=[];live();pull()}draw()}},
+est(){
+ $("#app").innerHTML=`<h2>تخمین قیمت اکانت کلش آف کلنز</h2><div class="box f"><label>تالار شهر<select id="eH">${Array.from({length:17},(_,i)=>`<option>${i+1}</option>`).join("")}</select></label><label>سطح قهرمان‌ها و دیفنس<select id="eL"><option value="0.8">متوسط</option><option value="1" selected>خوب</option><option value="1.25">مکس</option></select></label><div class="two"><label>جم<input id="eG" type="number" value="0" min="0"></label><label>تعداد اسکین<input id="eS" type="number" value="0" min="0"></label></div><button class="btn w" id="eB">محاسبه</button><div class="note" id="eR">این عدد فقط یک برآورد تقریبی است و قیمت واقعی را بازار تعیین می‌کند.</div></div>`;
+ $("#eH").value=12;$("#eB").onclick=()=>{const t=+$("#eH").value,b=(t**3*900+$("#eG").value*400+$("#eS").value*80000)*$("#eL").value;$("#eR").textContent=`برآورد: ${fmt(Math.round(b*.8/1000)*1000)} تا ${fmt(Math.round(b*1.2/1000)*1000)} تومان`}},
+help(){
+ $("#app").innerHTML=`<h2>پشتیبانی</h2><div class="box"><a class="btn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${S.sup||SUP}">☎️ پشتیبانی در روبیکا</a></div><div class="box f"><b>🎫 ارسال تیکت</b><label>موضوع<input id="tS"></label><label>پیام<textarea id="tM" rows="3"></textarea></label><button class="btn w" id="tB">ارسال تیکت</button></div><div class="box"><b>📚 سوالات متداول و آموزش</b>
+ <details><summary>چطور اکانت می‌خرم؟</summary>اکانت را به سبد اضافه کنید، وارد شوید و پرداخت کنید. پس از پرداخت، فروشنده اکانت را تحویل می‌دهد.</details>
+ <details><summary>پرداخت امانی یعنی چه؟</summary>پول تا تأیید تحویل اکانت نزد سایت می‌ماند و بعد به فروشنده می‌رسد.</details>
+ <details><summary>ایمیل قابل تغییر یعنی چه؟</summary>ایمیل اکانت به شما منتقل یا به ایمیل خودتان عوض می‌شود.</details>
+ <details><summary>آموزش: انتقال اکانت با Supercell ID</summary>اکانت را از تنظیمات بازی به ایمیل فروشنده وصل کنید، کد تأیید را به خریدار بدهید و بعد دسترسی فروشنده را قطع کنید.</details>
+ <details><summary>چک‌لیست قبل از تأیید تحویل اکانت</summary>تالار شهر، ساز شب، جم و اسکین‌ها را با آگهی مقایسه کنید؛ ایمیل یا Supercell ID را به خودتان منتقل کنید و بعد از آن رمز و دسترسی‌های قبلی را قطع کنید.</details>
+ <details><summary>کد تخفیف دارم، کجا وارد کنم؟</summary>در صفحه سبد خرید، بالای مبلغ نهایی.</details>
+ <details><summary>کارمزد چقدر است؟</summary>${fmt(S.fee)}٪ از قیمت فروش و از فروشنده کسر می‌شود.</details></div>`;
+ $("#tB").onclick=async()=>{const s=$("#tS").value.trim(),m=$("#tM").value.trim();if(!s||!m)return toast("موضوع و پیام را بنویسید");if(!me)return toast("ابتدا وارد شوید"),go("profile");
+  const tk={subject:s,msg:m,mobile:me,ts:Date.now()};if(API){await api("/api/tickets/create",{subject:s,msg:m});pull()}else if(db)await db.doc("tickets/"+Date.now()).set(tk);else{T.push({id:"t"+Date.now(),...tk});pers()}toast("تیکت ثبت شد");$("#tS").value=$("#tM").value=""}},
+admin(){
+ if(!owner){$("#app").innerHTML=`<div class="box f"><h2 style="text-align:center">🔐 پنل مالک</h2><div class="note">این بخش فقط برای حساب مالک است. با شماره‌ی مالک از بخش «پروفایل» وارد شوید.</div><a class="btn" href="#profile" style="text-align:center;text-decoration:none">ورود</a></div>`;return}
+ const by=k=>L.filter(x=>x.status===k).length,paid=O.filter(o=>["paid","delivered","done"].includes(o.state)),rev=paid.reduce((s,o)=>s+o.price,0),users=[...new Set([...L,...O,...T].map(x=>x.mobile).filter(Boolean))],ch=(a,k,l)=>`<button class="${k===a?"on":""}" data-o="${l}">`,
+ tabs=[["dash","📊 داشبورد"],["ls","📋 آگهی‌ها"+(by("pending")?` (${fmt(by("pending"))})`:"")],["od","🧾 سفارش‌ها"],["tk","🎫 تیکت‌ها"],["us","👥 کاربران"],["cp","🏷 کوپن‌ها"],["st","⚙️ تنظیمات"],["lg","🕘 گزارش"],["bk","💾 پشتیبان"]];
+ let h=`<h2>🛠 پنل مالک</h2><div class="note">${navigator.onLine?"🟢 آنلاین":"🔴 آفلاین"} · ${db?"دیتابیس متصل":"ذخیره محلی"} · ${API?"API فعال":"بدون API"} ${S.maint?"· 🚧 حالت تعمیر روشن":""}<button class="btn r" data-o="out" style="float:left;padding:2px 12px">خروج</button></div><div class="chips">${tabs.map(([k,n])=>`<button class="${ot===k?"on":""}" data-o="tab:${k}">${n}</button>`).join("")}</div><div class="box">`;
+ const sg=(a,b)=>`<div><b>${a}</b>${b}</div>`;
+ if(ot==="dash")h+=`<div class="sg">${sg(fmt(by("pending")),"در انتظار تأیید")}${sg(fmt(by("live")),"آگهی فعال")}${sg(fmt(by("sold")),"فروخته‌شده")}${sg(fmt(by("rejected")),"ردشده")}${sg(fmt(O.length),"سفارش")}${sg(fmt(users.length),"کاربر")}${sg(fmt(rev),"فروش (تومان)")}${sg(fmt(Math.round(rev*S.fee/100)),"کارمزد (تومان)")}${sg(fmt(T.filter(t=>!t.closed).length),"تیکت بی‌پاسخ")}</div><div class="ra"><button class="btn g" data-o="all">✅ تأیید همه آگهی‌های در انتظار</button><button class="btn ${S.maint?"r":"s"}" data-o="mt">🚧 ${S.maint?"خاموش کردن":"روشن کردن"} حالت تعمیر</button></div>`;
+ if(ot==="ls"){const row=x=>{const i=esc(x.id),b=(p,t,c="s")=>`<button class="btn ${c}" data-s="${i}" data-p="${p}">${t}</button>`;return`<div class="row"><div class="im" data-v="${i}" style="cursor:pointer;${x.dayImg?`background-image:url('${esc(x.dayImg)}')`:""}"></div><div class="t"><b>${tt(x)}</b> <span class="st ${esc(x.status)}">${STL[x.status]||esc(x.status)}</span><br><small dir="ltr">${esc(x.mobile)}</small> · لول ${fmt(x.lvl)} · جم ${fmt(x.gems)} · پلن ${fmt(x.plan||0)}${x.reason?`<br><small>دلیل رد: ${esc(x.reason)}</small>`:""}</div><div class="ra"><input type="number" value="${+x.price}" data-pi="${i}" style="width:110px">${b("price","قیمت")}${b("live","✅ تأیید","g")}<input data-rs="${i}" placeholder="دلیل رد" style="width:130px">${b("rej","❌ رد","r")}${b("sold","فروخته")}${b("pending","تعلیق")}${b("del",arm===x.id?"مطمئنید؟":"🗑","r")}</div></div>`};
+  h+=`<div class="chips">${[["pending","در انتظار"],["live","فعال"],["reserved","رزرو"],["sold","فروخته"],["rejected","رد شده"],["all","همه"]].map(([k,n])=>ch(ofl,k,"flt:"+k)+n+"</button>").join("")}</div>`+([...L].filter(x=>ofl==="all"||x.status===ofl).sort((a,b)=>b.ts-a.ts).map(row).join("")||"آگهی‌ای نیست")}
+ if(ot==="od")h+=O.map(o=>`<div class="row"><div class="t"><b>${esc(o.title)}</b><br>${fmt(o.price)} تومان — کد ${esc(o.id.slice(-5).toUpperCase())} — <small dir="ltr">${esc(o.mobile)}</small></div><select data-os="${esc(o.id)}">${Object.entries(OS).map(([k,v])=>`<option value="${k}"${o.state===k?" selected":""}>${v}</option>`).join("")}</select></div>`).join("")||"سفارشی نیست";
+ if(ot==="tk")h+=T.map(t=>`<div class="row"><div class="t"><b>${esc(t.subject)}</b> ${t.closed?'<span class="st">پاسخ داده شد</span>':""}<br>${esc(t.msg)}<br><small dir="ltr">${esc(t.mobile)}</small>${t.reply?`<br>💬 ${esc(t.reply)}`:""}</div><div class="ra"><input data-tr="${esc(t.id)}" placeholder="پاسخ" style="width:160px"><button class="btn g" data-o="rp:${esc(t.id)}">ارسال پاسخ</button><button class="btn r" data-td="${esc(t.id)}">حذف</button></div></div>`).join("")||"تیکتی نیست";
+ if(ot==="us")h+=users.map(m=>`<div class="row"><div class="t"><b dir="ltr">${esc(m)}</b> ${S.ban.includes(m)?'<span class="st rejected">مسدود</span>':""}<br><small>${fmt(L.filter(x=>x.mobile===m).length)} آگهی · ${fmt(O.filter(x=>x.mobile===m).length)} سفارش · ${fmt(T.filter(x=>x.mobile===m).length)} تیکت</small></div><button class="btn ${S.ban.includes(m)?"g":"r"}" data-o="ban:${esc(m)}">${S.ban.includes(m)?"رفع مسدودی":"مسدود"}</button></div>`).join("")||"کاربری نیست";
+ if(ot==="cp")h+=Object.entries(CP).map(([c,v])=>`<div class="row"><div class="t"><b dir="ltr">${esc(c)}</b> — ${fmt(v)}٪</div><button class="btn r" data-o="cpd:${esc(c)}">حذف</button></div>`).join("")+`<div class="ra" style="margin-top:10px"><input id="cc" placeholder="کد (انگلیسی)" dir="ltr" style="width:130px"><input id="cv" type="number" placeholder="درصد" style="width:80px"><button class="btn" data-o="cpa">افزودن</button></div>`;
+ if(ot==="st")h+=`<div class="f"><label>کارمزد فروش (٪)<input id="sf" type="number" min="0" max="50" value="${S.fee}"></label><label>لینک پشتیبانی روبیکا<input id="ss" dir="ltr" value="${esc(S.sup||SUP)}"></label><label>اطلاعیه بالای صفحه فروشگاه<input id="sb" value="${esc(S.banner)}"></label><button class="btn w" data-o="sv">ذخیره تنظیمات</button><button class="btn ${S.maint?"r":"s"} w" data-o="mt">🚧 حالت تعمیر: ${S.maint?"روشن":"خاموش"}</button></div>`;
+ if(ot==="lg")h+=LOG.map(l=>`<div class="row"><div class="t">${esc(l.m)}<br><small>${new Date(l.t).toLocaleString("fa-IR")}</small></div></div>`).join("")||"گزارشی نیست";
+ if(ot==="bk")h+=`<div class="f"><button class="btn w" data-o="exp">⬇️ دانلود پشتیبان (JSON)</button>${db||API?'<div class="note">بازیابی در حالت دیتابیس غیرفعال است.</div>':'<label>بازیابی از فایل<input id="imp" type="file" accept="application/json"></label>'}</div>`;
+ $("#app").innerHTML=h+"</div>"}
+};
+V.shop2=V.shop;
+
+function grid(){
+ const q=Q.trim().toLowerCase(),so=$("#so")?.value||"new";
+ let a=L.filter(x=>x.status==="live"||x.status==="sold");
+ if(th==="fav")a=a.filter(x=>fav.includes(x.id));else if(th==="lo")a=a.filter(x=>x.th<=8);else if(th)a=a.filter(x=>x.th==th);const mx=+$("#mx")?.value;if(mx)a=a.filter(x=>x.price<=mx);
+ if(q)a=a.filter(x=>(x.title+" "+x.desc+" "+x.game+" "+(x.th?"th"+x.th+" تالار شهر "+x.th:"")).toLowerCase().includes(q));
+ a.sort({new:(x,y)=>y.ts-x.ts,lo:(x,y)=>x.price-y.price,hi:(x,y)=>y.price-x.price,th:(x,y)=>(y.th-x.th)||(y.ts-x.ts)}[so]);
+ $("#gr").innerHTML=a.map(x=>`<div class="c" data-id="${esc(x.id)}"><div class="im" style="${x.dayImg?`background-image:url('${esc(x.dayImg)}')`:""}">${x.dayImg?"":"🏰"}<button class="hb${fav.includes(x.id)?" on":""}" data-fv="${esc(x.id)}" aria-label="ذخیره">♥</button>${x.nightImg?`<span class="nt" style="background-image:url('${esc(x.nightImg)}')"></span>`:""}</div><h3>${tt(x)}</h3><div class="tabs" style="margin:0"><span class="em">تالار ${fmt(x.th)}</span><span class="em">BH${esc(x.bh)}</span>${LG[x.lg]?`<span class="em">🏆 ${LG[x.lg]}</span>`:""}</div><div class="pr"><div><b>${fmt(x.price)}</b><small>تومان</small></div>${x.status==="live"?`<button class="cb" data-add="${esc(x.id)}" aria-label="افزودن به سبد">🛒</button>`:""}</div><div class="av ${x.status==="sold"?"sold":""}">● ${x.status==="sold"?"فروخته شد":"موجود"}</div><div class="em">ⓘ ${EM[x.email]||""}</div></div>`).join("")||'<div class="empty">اکانتی پیدا نشد. اولین نفر باشید و آگهی ثبت کنید!</div>';
+}
+function addCart(id){if(!cart.includes(id)){cart.push(id);sv("cart",cart)}badge();toast("به سبد خرید اضافه شد")}
+$("#app").onclick=e=>{
+ const ob=e.target.closest("[data-o]");if(ob)return ownAct(ob);
+ const vv=e.target.closest("[data-v]");if(vv)return detail(vv.dataset.v);
+ const fv=e.target.closest("[data-fv]");if(fv){const i=fv.dataset.fv;fav=fav.includes(i)?fav.filter(y=>y!==i):[...fav,i];sv("fav",fav);fv.classList.toggle("on");return}
+ const cf=e.target.closest("[data-cf]");if(cf)return confirmOrder(cf.dataset.cf);
+ const ml=e.target.closest("[data-ml]");if(ml)return delAd(ml.dataset.ml);
+ const a=e.target.closest("[data-add]");if(a)return addCart(a.dataset.add);
+ const c=e.target.closest(".c");if(c)return detail(c.dataset.id);
+ const r=e.target.closest("[data-rm]");if(r){cart=cart.filter(i=>i!==r.dataset.rm);sv("cart",cart);return draw()}
+ const t=e.target.closest("[data-a]");if(t){at=t.dataset.a;return draw()}
+ const d=e.target.closest("[data-td]");if(d){if(API)return oact({t:"ticketDel",id:d.dataset.td});if(db)db.doc("tickets/"+d.dataset.td).delete();else{T=T.filter(y=>y.id!==d.dataset.td);pers();draw()}return}
+ const b=e.target.closest("[data-s]");if(b)return adminAct(b)};
+$("#app").onchange=async e=>{if(e.target.id==="imp"&&!db&&!API){try{const j=JSON.parse(await e.target.files[0].text());L=j.L||[];O=j.O||[];T=j.T||[];S=Object.assign(S,j.S);CP=j.CP||CP;pers();saveS();log("بازیابی پشتیبان");draw();toast("بازیابی شد")}catch(x){toast("فایل نامعتبر است")}return}
+ const s=e.target.dataset.os;if(s){if(API)return oact({t:"order",id:s,state:e.target.value});if(db)await db.doc("orders/"+s).update({state:e.target.value});else{const o=O.find(y=>y.id===s);if(o){o.state=e.target.value;pers()}}}};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+function afterLogin(v){if(S.ban.includes(v))return toast("این شماره مسدود شده است");me=v;sv("me",v);if(API){if(ES)ES.close();ES=null;live();pull()}draw()}
+function pwStep(){$("#app").innerHTML=`<div class="box f"><h2 style="text-align:center">حساب شما ساخته شد ✅</h2><div class="note">برای ورودهای بعدی می‌توانید رمز عبور بگذارید تا بی‌پیامک وارد شوید. رمز قوی انتخاب کنید و آن را به هیچ‌کس ندهید.</div><label>رمز عبور (حداقل ۸ کاراکتر، ترکیب حروف و اعداد)<input id="pw" type="password" autocomplete="new-password" dir="ltr"></label><div class="tl" id="ps"><i></i><i></i><i></i></div><small id="pt"></small><button class="btn w" id="pk">ثبت رمز و ادامه</button><button class="btn s w" id="pl2">بعداً تعیین می‌کنم</button></div>`;
+ $("#pw").oninput=e=>{const v=e.target.value,c=(v.length>=8)+(/[a-zA-Z]/.test(v)&&/\d/.test(v))+(/[^a-zA-Z\d]/.test(v)||/[A-Z]/.test(v)&&/[a-z]/.test(v));document.querySelectorAll("#ps i").forEach((i,j)=>i.className=j<c?"on":"");$("#pt").textContent=["","ضعیف","متوسط","قوی"][c]};
+ $("#pk").onclick=async()=>{const v=$("#pw").value;if(v.length<8||!/[a-zA-Z]/.test(v)||!/\d/.test(v))return toast("رمز باید حداقل ۸ کاراکتر و ترکیب حروف و عدد باشد");const pw=ld("pw",{});pw[me]=await sha(v);sv("pw",pw);draw()};
+ $("#pl2").onclick=()=>{sv("pwskip_"+me,1);draw()}}
+async function confirmOrder(id){const o=O.find(x=>x.id===id);if(!o||!await ask("اکانت را تحویل گرفته و بررسی کرده‌اید؟ با تأیید، وجه به فروشنده واریز می‌شود."))return;if(db){const{error}=await sb.rpc("confirm_order",{p_id:id});if(error)return toast(error.message);REG.forEach(f=>f());return}o.state="done";pers();draw()}
+async function delAd(id){const x=L.find(y=>y.id===id);if(!x||x.mobile!==me||!await ask("آگهی حذف شود؟"))return;if(API){try{await api("/api/listings/delete",{id});pull()}catch(e){toast(e.message)}return}if(db)await db.doc("listings/"+id).delete();else{L=L.filter(y=>y!==x);pers();draw()}}
+async function adminAct(b){const x=L.find(y=>y.id===b.dataset.s),p=b.dataset.p;if(!x)return;
+ if(API){if(p==="del"&&arm!==x.id){arm=x.id;return draw()}arm="";const r=$(`[data-rs="${x.id}"]`)?.value.trim();if(p==="rej"&&!r)return toast("دلیل رد را بنویسید");return oact({t:"listing",id:x.id,p,price:+$(`[data-pi="${x.id}"]`)?.value,reason:r})}
+ if(p==="del"){if(arm!==x.id){arm=x.id;return draw()}arm="";if(db)await db.doc("listings/"+x.id).delete();else L=L.filter(y=>y!==x);log("حذف آگهی "+x.title)}
+ else if(p==="price"){const v=+$(`[data-pi="${x.id}"]`).value;if(v>0){await save(x,{price:v});log("تغییر قیمت "+x.title)}}
+ else if(p==="rej"){const r=$(`[data-rs="${x.id}"]`).value.trim();if(!r)return toast("دلیل رد را بنویسید");await save(x,{status:"rejected",reason:r});log("رد آگهی "+x.title+": "+r)}
+ else{await save(x,{status:p,reason:""});log((p==="live"?"تأیید":"وضعیت "+p+" برای")+" آگهی "+x.title)}
+ draw()}
+let CSRF="",ES,OES,online=0,kt;
+const kick=()=>{clearTimeout(kt);kt=setTimeout(pull,100+Math.random()*1200)};
+function live(){if(!API||!window.EventSource)return;
+ if(!ES){ES=new EventSource(API+"/api/stream",{withCredentials:true});ES.onmessage=m=>{const d=JSON.parse(m.data);if(d.t==="presence"){online=d.n;ol()}else kick()};ES.onopen=()=>{srv=1;ol();kick()};ES.onerror=()=>{srv=0;ol()}}
+ if(owner&&!OES){OES=new EventSource(API+"/api/owner/stream",{withCredentials:true});OES.onmessage=kick;OES.onerror=()=>{if(OES&&OES.readyState===2)OES=null}}
+ if(!owner&&OES){OES.close();OES=null}}
+async function pull(){if(!API)return;try{const g=u=>fetch(API+u,{credentials:"include",cache:"no-store"}).then(r=>r.ok?r.json():null);let hint="";try{hint=sessionStorage.getItem("ow")}catch(e){}
+ const[p,m,w]=await Promise.all([g("/api/listings"),me?g("/api/me/data"):null,hint||owner?g("/api/owner/data"):null]);srv=1;if(me&&!m){me="";sv("me","")}
+ if(w){owner=true;CSRF=w.csrf;L=w.L;O=w.O;T=w.T;S=Object.assign(S,w.S);CP=w.CP;LOG=w.LOG}
+ else{if(owner||hint){owner=false;try{sessionStorage.removeItem("ow")}catch(e){}}const mp=new Map((p?.listings||[]).map(x=>[x.id,x]));(m?.listings||[]).forEach(x=>mp.set(x.id,x));L=[...mp.values()];if(m){O=m.orders;T=m.tickets}if(p){S=Object.assign(S,p.S);CP=p.CP||CP}}}catch(e){srv=0}ol();live();if(API&&cp&&!CP[cp])api("/api/coupon",{c:cp}).then(r=>{CP[cp]=r.pct;refresh()}).catch(()=>{});refresh()}
+async function oact(b){try{const r=await fetch(API+"/api/owner/act",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","x-csrf":CSRF},body:JSON.stringify(b)});
+ if(r.status===401||r.status===403){owner=false;try{sessionStorage.removeItem("ow")}catch(e){}toast("نشست مالک منقضی شد؛ دوباره وارد شوید");return draw()}
+ const j=await r.json();if(!r.ok)throw new Error(j.error);await pull();draw()}catch(e){toast(e.message||"خطا")}}
+async function ownLogin(){if(API){try{const r=await api("/api/owner/login",{password:$("#op").value,code:$("#oc")?.value||""});CSRF=r.csrf;owner=true;try{sessionStorage.setItem("ow","1")}catch(e){}await pull();return draw()}catch(e){return toast(e.message)}}const f=ld("fails",{n:0,u:0});if(Date.now()<f.u)return toast("چند دقیقه دیگر تلاش کنید");
+ if(await sha("clashplus:"+$("#op").value)===OWNER_HASH){owner=true;try{sessionStorage.setItem("ow","1")}catch(e){}sv("fails",{n:0,u:0});log("ورود مالک");return draw()}
+ f.n++;if(f.n>=5){f.n=0;f.u=Date.now()+3e5;toast("۵ بار اشتباه؛ ۵ دقیقه قفل شد")}else toast("رمز اشتباه است");sv("fails",f)}
+async function ownAct(b){const[a,i]=b.dataset.o.split(":");
+ if(a==="out"){if(API)fetch(API+"/api/owner/logout",{method:"POST",credentials:"include",headers:{"x-csrf":CSRF}}).catch(()=>{});try{sb.auth.signOut()}catch(e){}UID=null;me="";sv("me","");owner=false;ADM={};REG.forEach(f=>f());try{sessionStorage.removeItem("ow")}catch(e){}return draw()}
+ if(a==="tab"){ot=i;return draw()}if(a==="flt"){ofl=i;return draw()}
+ if(API&&a!=="exp"){const m={all:{t:"approveAll"},mt:{t:"maint"},rp:{t:"reply",id:i,text:$(`[data-tr="${i}"]`)?.value.trim()},ban:{t:"ban",m:i},cpd:{t:"cpDel",c:i},cpa:{t:"cpAdd",c:$("#cc")?.value.trim().toUpperCase(),v:+$("#cv")?.value},sv:{t:"settings",fee:+$("#sf")?.value,sup:$("#ss")?.value.trim(),banner:$("#sb")?.value.trim()}}[a];if(m)return oact(m);return}
+ if(a==="all"){const q=L.filter(x=>x.status==="pending");for(const x of q)await save(x,{status:"live",reason:""});log("تأیید همه آگهی‌ها ("+q.length+")")}
+ if(a==="mt"){S.maint=S.maint?0:1;saveS();log("حالت تعمیر "+(S.maint?"روشن":"خاموش"))}
+ if(a==="rp"){const t=T.find(x=>x.id===i),r=$(`[data-tr="${i}"]`).value.trim();if(!t||!r)return toast("پاسخ را بنویسید");if(db)await db.doc("tickets/"+i).update({reply:r,closed:1});else{t.reply=r;t.closed=1;pers()}log("پاسخ تیکت "+t.subject)}
+ if(a==="ban"){S.ban=S.ban.includes(i)?S.ban.filter(m=>m!==i):[...S.ban,i];if(db)setBan(i,S.ban.includes(i));saveS();log("تغییر مسدودی "+i)}
+ if(a==="cpd"){delete CP[i];saveS();log("حذف کوپن "+i)}
+ if(a==="cpa"){const c=$("#cc").value.trim().toUpperCase(),v=+$("#cv").value;if(!/^[A-Z0-9]{3,20}$/.test(c)||v<1||v>90)return toast("کد انگلیسی/عدد و درصد ۱ تا ۹۰");CP[c]=v;saveS();log("کوپن "+c)}
+ if(a==="sv"){S.fee=Math.min(50,Math.max(0,+$("#sf").value||0));S.sup=$("#ss").value.trim();S.banner=$("#sb").value.trim();saveS();log("ذخیره تنظیمات");toast("ذخیره شد")}
+ if(a==="exp"){const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([JSON.stringify({L,O,T,S,CP,LOG},null,1)],{type:"application/json"}));e.download="clashplus-backup.json";e.click();return}
+ draw()}
+let srv=1;const ol=()=>{const on=navigator.onLine;$("#ol").innerHTML=`<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${on&&srv?"#16a34a":"#dc2626"};margin-inline:3px"></i>${!on?"آفلاین":srv?"آنلاین"+(online>1?` · ${fmt(online)} نفر`:""):"سرور قطع"}`;document.body.classList.toggle("off",!on)};
+addEventListener("online",()=>{ol();toast("اتصال برقرار شد ✅")});addEventListener("offline",()=>{ol();toast("اتصال قطع شد؛ حالت آفلاین")});ol();
+if(API)setInterval(async()=>{try{await fetch(API+"/api/ping",{cache:"no-store"});srv=1}catch(e){srv=0}ol()},30000);
+
+function detail(id){
+ const x=L.find(y=>y.id===id);if(!x)return;
+ $("#mb2").innerHTML=`<h3>${tt(x)}</h3><div class="sg"><div><b>${fmt(x.th)}</b>تالار شهر</div><div><b>BH${esc(x.bh)}</b>ساز شب</div><div><b>${fmt(x.gems)}</b>جم</div><div><b>${LG[x.lg]??"—"}</b>لیگ</div><div><b>${fmt(x.skins)}</b>اسکین</div><div><b>${esc(({change:"قابل تغییر",own:"تحویل کامل"})[x.email]||"—")}</b>ایمیل</div></div>${(x.hs||[]).length?`<p>🎭 اسکین هیرو: ${x.hs.map(esc).join("، ")}</p>`:""}${x.heroes?`<p>🦸 ${esc(x.heroes)}</p>`:""}
+ <div class="tabs"><button class="btn" id="bD">☀️ دهکده روز</button><button class="btn s" id="bN">🌙 پایگاه شب</button></div><div class="big" id="bg"></div>${(x.imgs||[]).length?`<div class="th">${x.imgs.map((u,i)=>`<span data-g="${i}" style="background-image:url('${esc(u)}')"></span>`).join("")}</div>`:""}
+ <p>${esc(x.desc)}</p><div class="em" style="display:inline-block">ⓘ ${EM[x.email]||""}</div><div class="pr" style="margin:10px 0"><b>${fmt(x.price)} تومان</b></div>
+ ${x.status==="live"?'<div class="two"><button class="btn s" id="dA">افزودن به سبد</button><button class="btn" id="dB">خرید فوری</button></div>':'<div class="note">این اکانت فروخته شده است.</div>'}
+ <button class="btn s" id="dS" style="margin-top:10px">🔗 اشتراک / کپی لینک</button><div class="note" style="margin-top:10px">🔒 پرداخت را فقط از طریق خود سایت انجام دهید و پیش از تأیید تحویل، ایمیل و دسترسی اکانت را بررسی کنید.</div>`;
+ const bg=$("#bg"),set=n=>{const u=n?x.nightImg:x.dayImg;bg.classList.toggle("n",!!n);bg.style.backgroundImage=u?`url('${String(u).replace(/'/g,"")}')`:"none";$("#bD").classList.toggle("s",!!n);$("#bN").classList.toggle("s",!n)};
+ $("#dS").onclick=()=>{const t=x.title+" - "+fmt(x.price)+" تومان\n"+location.href.split("#")[0]+"#ad-"+x.id;navigator.share?navigator.share({text:t}).catch(()=>{}):navigator.clipboard.writeText(t).then(()=>toast("لینک کپی شد"))};
+ document.querySelectorAll("[data-g]").forEach(e=>e.onclick=()=>{bg.classList.remove("n");bg.style.backgroundImage=`url('${String(x.imgs[e.dataset.g]).replace(/'/g,"")}')`});
+ set(0);$("#bD").onclick=()=>set(0);$("#bN").onclick=()=>set(1);
+ if($("#dA")){$("#dA").onclick=()=>{addCart(x.id);$("#md").classList.remove("on")};$("#dB").onclick=()=>{addCart(x.id);$("#md").classList.remove("on");go("cart")}}
+ $("#md").classList.add("on")}
+
+async function submitAd(){
+ if(!me){toast("ابتدا وارد شوید");return go("profile")}
+ if(S.maint&&!owner)return toast("سایت در حال بروزرسانی است");if(S.ban.includes(me))return toast("حساب شما مسدود است");if(!navigator.onLine&&(API||db))return toast("آفلاین هستید");
+ const v=id=>$("#"+id).value.trim(),k=id=>+v(id)||0,p=k("fP"),fl=id=>$("#"+id).files[0],ids=["fI0","fI1","fI2","fI3","fI4","fI5"];
+ if(!v("fT")||!v("fLv")||v("fG")==="")return toast("فیلدهای ضروری را کامل کنید");
+ if(p<80000||p>2e8)return toast("قیمت باید بین ۸۰٬۰۰۰ تا ۲۰۰٬۰۰۰٬۰۰۰ تومان باشد");
+ if(/تومان|قیمت|\d{5,}|09\d{9}|@|t\.me|rubika/i.test(nd(v("fX"))))return toast("در توضیحات قیمت، شماره تماس یا آیدی ننویسید");
+ if(ids.some(i=>!fl(i)))return toast("هر ۶ تصویر لازم است");
+ if(!$("#fR1").checked||!$("#fR2").checked)return toast("پذیرش قوانین و تیک «خواندم» الزامی است");
+ $("#fS").disabled=true;
+ try{const imgs=[];for(const i of ids)imgs.push(await up(fl(i)));
+  const o={game:G[0],title:v("fT"),lvl:k("fLv"),th:k("fH"),bh:k("fB"),gems:k("fG"),lg:k("fL"),skins:k("fK"),hs:[...document.querySelectorAll(".hsk:checked")].map(c=>c.value),mapSkin:v("fM"),rename:v("fN"),sid:v("fSid"),heroes:v("fR"),price:p,email:v("fE"),desc:v("fX"),mobile:me,dayImg:imgs[1],nightImg:imgs[3],imgs,plan:+document.querySelector("[name=pl]:checked").value,status:"pending",ts:Date.now()};
+  if(API){await api("/api/listings/create",o);await pull()}else if(db)await db.doc("listings/"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(o);else{L.push({id:"l"+Date.now(),...o});pers()}
+  toast("آگهی ارسال شد و پس از تأیید منتشر می‌شود");go("profile")}catch(e){toast(e&&e.message?e.message:"ارسال ناموفق بود");$("#fS").disabled=false}}
+
+async function pay(a){
+ if(!me){toast("ابتدا وارد شوید");return go("profile")}
+ if(S.maint&&!owner)return toast("سایت در حال بروزرسانی است");if(S.ban.includes(me))return toast("حساب شما مسدود است");if(!navigator.onLine&&(API||db))return toast("آفلاین هستید");
+ if(db){$("#pay").disabled=true;try{const{data,error}=await sb.rpc("place_order",{p_ids:a.map(x=>x.id),p_coupon:cp||null});if(error)throw error;cart=[];sv("cart",cart);REG.forEach(f=>f());toast("سفارش ثبت شد — کد: "+data.codes.join("، ")+" — انتقال به روبیکا…");setTimeout(()=>{location.href=S.sup||SUP},2200)}catch(e){toast(e.message||"خطا در ثبت سفارش");$("#pay").disabled=false}return}
+ if(API){$("#pay").disabled=true;try{const r=await api("/api/pay/create",{ids:a.map(x=>x.id),coupon:cp});cart=[];sv("cart",cart);pull();toast("سفارش ثبت شد — کد: "+r.codes.join("، ")+" — انتقال به روبیکا…");setTimeout(()=>{location.href=r.url},2200)}catch(e){toast(e.message);$("#pay").disabled=false}return}
+ $("#pay").disabled=true;
+ try{for(const x of a){const od={listing:x.id,title:x.title,price:Math.round(x.price*(1-disc()/100)),mobile:me,ts:Date.now(),state:"awaiting-payment"};if(db)await db.doc("orders/"+Date.now()+Math.random().toString(36).slice(2,5)).set(od);else{O.push({id:"o"+Date.now()+Math.random().toString(36).slice(2,5),...od});pers()}await save(x,{status:"reserved"})}
+  cart=[];sv("cart",cart);toast("سفارش ثبت شد (حالت نمایشی، بدون درگاه)");go("profile")}catch(e){toast("خطا در ثبت سفارش");$("#pay").disabled=false}}
+draw();if(/paid=ok/.test(location.search))toast("پرداخت موفق بود ✅");
+</script>
+</body>
+</html>
